@@ -1,0 +1,14 @@
+{
+    "name": "bingo-player-server",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Back of the music bingo: Spotify login, the playlist and the songs of each round.",
+    "type": "module",
+    "engines": {
+        "node": ">=20.6"
+    },
+    "scripts": {
+        "start": "node --env-file=.env index.js",
+        "test": "node --test"
+    }
+}

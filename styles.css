@@ -5,8 +5,10 @@ body {
   /* Elimina padding */
   height: 100vh;
   /* Asegura que cubra toda la altura de la ventana */
-  background-image: url('./img/background.jpeg');
-  /* Especifica la imagen de fondo */
+  background-color: #120c24;
+  /* The original image (img/background.jpeg) is not in the repo: a gradient keeps the white text readable */
+  background-image: radial-gradient(circle at 20% 20%, #3b1d5e 0%, transparent 55%),
+    radial-gradient(circle at 80% 80%, #0f4d3a 0%, transparent 55%), linear-gradient(160deg, #120c24 0%, #05030b 100%);
   background-size: cover;
   /* Hace que la imagen cubra toda el área */
   background-position: center;
