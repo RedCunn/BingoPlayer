@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%B5%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#120c24">
+    <title>Bingo El Musical</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+CO+Guides&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="jugar.css">
+</head>
+
+<body>
+    <header class="top">
+        <h1 class="title">Bingo El Musical</h1>
+        <p id="who" class="who" hidden></p>
+    </header>
+
+    <main>
+        <section id="join" class="panel" hidden>
+            <h2>¿Cómo te llamas?</h2>
+            <form id="joinForm" autocomplete="off">
+                <input id="nameInput" name="name" maxlength="24" placeholder="Tu nombre" required
+                    autocapitalize="words" enterkeyhint="go">
+                <button type="submit" class="primary">Jugar</button>
+            </form>
+            <p id="joinError" class="error" role="alert"></p>
+        </section>
+
+        <section id="game" hidden>
+            <div class="status">
+                <span id="roundLabel"></span>
+                <span id="songsLabel"></span>
+            </div>
+            <p id="waiting" class="panel waiting" hidden></p>
+            <div id="card" class="card" role="grid" aria-label="Tu cartilla"></div>
+            <div class="claims">
+                <button id="lineButton" class="claim" type="button">¡Línea!</button>
+                <button id="bingoButton" class="claim bingo" type="button">¡Bingo!</button>
+            </div>
+            <p class="hint">Toca una canción cuando la reconozcas. Si te equivocas, tócala otra vez.</p>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="jugar.js"></script>
+</body>
+
+</html>

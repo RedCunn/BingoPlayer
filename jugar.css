@@ -1,0 +1,223 @@
+:root {
+    --bg: #120c24;
+    --panel: rgba(255, 255, 255, 0.08);
+    --line: rgba(255, 255, 255, 0.18);
+    --text: #ffffff;
+    --muted: #c9c2dc;
+    --accent: #ece800;
+    --marked: #2fd36b;
+    --danger: #ff6b8a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    background-color: var(--bg);
+    background-image: radial-gradient(circle at 20% 15%, #3b1d5e 0%, transparent 55%),
+        radial-gradient(circle at 85% 85%, #0f4d3a 0%, transparent 55%), linear-gradient(160deg, #120c24 0%, #05030b 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    padding: 12px 16px calc(24px + env(safe-area-inset-bottom));
+}
+
+main {
+    margin: 0 auto;
+    max-width: 640px;
+}
+
+.top {
+    text-align: center;
+}
+
+.title {
+    font-family: 'Playwrite CO Guides', cursive;
+    font-size: clamp(28px, 8vw, 44px);
+    font-weight: 600;
+    margin: 8px 0 4px;
+    text-shadow: 0 0 18px rgba(236, 110, 255, 0.6);
+}
+
+.who {
+    color: var(--muted);
+    margin: 0 0 12px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 0 0 12px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 18px;
+    padding: 14px;
+}
+
+button {
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    min-height: 48px;
+}
+
+.primary {
+    background: var(--accent);
+    color: #1b1530;
+    font-size: 18px;
+}
+
+.error {
+    color: var(--danger);
+    min-height: 1.2em;
+}
+
+.status {
+    color: var(--muted);
+    display: flex;
+    font-size: 15px;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.waiting {
+    color: var(--muted);
+    text-align: center;
+}
+
+.card {
+    display: grid;
+    gap: 6px;
+    grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+}
+
+.cell {
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--line);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+    gap: 2px;
+    justify-content: center;
+    min-height: 84px;
+    padding: 6px 4px;
+    text-align: center;
+}
+
+.cell .song {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    display: -webkit-box;
+    font-size: 13px;
+    line-height: 1.2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.cell .artist {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 400;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.cell[aria-pressed='true'] {
+    background: var(--marked);
+    border-color: var(--marked);
+    color: #05230f;
+}
+
+.cell[aria-pressed='true'] .artist {
+    color: #0b3a1c;
+}
+
+.claims {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 14px;
+}
+
+.claim {
+    background: #ffffff;
+    color: #1b1530;
+    font-size: 20px;
+}
+
+.claim.bingo {
+    background: var(--accent);
+}
+
+.claim:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.toast {
+    background: #ffffff;
+    border-radius: 14px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    color: #1b1530;
+    font-weight: 700;
+    left: 16px;
+    padding: 14px 16px;
+    position: fixed;
+    right: 16px;
+    text-align: center;
+}
+
+.toast.good {
+    background: var(--marked);
+}
+
+.toast.bad {
+    background: var(--danger);
+}
+
+@media (max-width: 380px) {
+    .cell {
+        min-height: 72px;
+    }
+
+    .cell .song {
+        font-size: 12px;
+    }
+}
